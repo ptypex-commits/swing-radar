@@ -4,10 +4,12 @@
   python alert.py                  # 기본 기준
   python alert.py --preset 보수적   # 보수적 / 기본 / 민감
 보유 종목: 환경변수 SWING_HOLDINGS(JSON) 또는 holdings.json (holdings.py 참고)
+관심 종목: 환경변수 SWING_WATCH(JSON) — 국면 변화와 가격선 돌파/이탈 알림
+  [{"code":"ORCL","name":"오라클","below":[92.27],"above":[112.39,120]}]
 텔레그램(선택): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID
 """
 from __future__ import annotations
-import argparse, os, warnings
+import argparse, json, os, warnings
 import requests
 warnings.filterwarnings("ignore")
 
@@ -57,6 +59,30 @@ def main():
         status.append(f"보유 {len(H)}종목 · 스톱 전부 맞으면 {-port['스톱 전부 맞을 때 손실(원)'] / port['총평가(원)']:.1%}")
     else:
         status.append("보유 종목 정보 없음")
+
+    for w in json.loads(os.getenv("SWING_WATCH", "[]") or "[]"):
+        try:
+            import FinanceDataReader as fdr
+            df = fdr.DataReader(w["code"], "2015-01-01")[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
+            d = classify(df, rp)
+            prev_c, cur_c = df.Close.iloc[-2], df.Close.iloc[-1]
+            prev_r, cur_r = d.regime.iloc[-2], d.regime.iloc[-1]
+            nm, dt = w.get("name", w["code"]), f"{df.index[-1]:%m/%d}"
+            if prev_r != cur_r:
+                msgs.append(f"🔁 [관심] {nm}: {prev_r} → {cur_r} ({dt})")
+            for lv in w.get("below", []):
+                if prev_c >= lv > cur_c:
+                    msgs.append(f"🔻 [관심] {nm}: {lv:,.2f} 이탈 (종가 {cur_c:,.2f}, {dt})")
+                elif prev_c < lv <= cur_c:
+                    msgs.append(f"↩️ [관심] {nm}: {lv:,.2f} 회복 (종가 {cur_c:,.2f}, {dt})")
+            for lv in w.get("above", []):
+                if prev_c <= lv < cur_c:
+                    msgs.append(f"🔺 [관심] {nm}: {lv:,.2f} 돌파 (종가 {cur_c:,.2f}, {dt})")
+                elif prev_c > lv >= cur_c:
+                    msgs.append(f"↘️ [관심] {nm}: {lv:,.2f} 아래로 복귀 (종가 {cur_c:,.2f}, {dt})")
+            status.append(f"{nm} {cur_c:,.2f} {cur_r}")
+        except Exception as e:
+            status.append(f"{w.get('name', w.get('code'))} 조회 실패({e.__class__.__name__})")
 
     head = f"📡 Swing Radar ({key})"
     if msgs:
