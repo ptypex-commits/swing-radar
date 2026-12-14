@@ -1,0 +1,7 @@
+finance-datareader
+streamlit
+plotly
+pandas
+numpy
+requests
+matplotlib
