@@ -21,6 +21,26 @@ HOLDINGS = [
 ]
 USDKRW_CODE = "USD/KRW"
 
+# 미국 종목을 어느 지수와 비교할지 (없으면 나스닥)
+US_BENCH = {"SOXL": "필라델피아반도체(SOX)", "SOXX": "필라델피아반도체(SOX)", "SMH": "필라델피아반도체(SOX)",
+            "SOXS": "필라델피아반도체(SOX)", "NVDA": "필라델피아반도체(SOX)"}
+
+
+def current_holdings():
+    """holdings.json(토스 동기화 결과)이 있으면 그걸, 없으면 위의 HOLDINGS 사용"""
+    import json, pathlib
+    f = pathlib.Path(__file__).with_name("holdings.json")
+    if not f.exists():
+        return HOLDINGS, "holdings.py (수동)"
+    j = json.loads(f.read_text("utf-8"))
+    out = []
+    for i in j["items"]:
+        mkt = i["market"] if i["market"] in ("KOSPI", "KOSDAQ") else US_BENCH.get(i["code"], "나스닥")
+        if i["market"] not in ("KOSPI", "KOSDAQ", "US"):
+            mkt = "KOSPI"
+        out.append((i["code"], i["name"], i["qty"], i["avg"], i["currency"], mkt))
+    return out, f"토스 동기화 {j.get('updated', '')}"
+
 
 def load(code: str, start="2015-01-01") -> pd.DataFrame:
     df = fdr.DataReader(code, start)[["Open", "High", "Low", "Close", "Volume"]]
@@ -34,8 +54,10 @@ def usdkrw() -> float:
         return 1400.0
 
 
-def analyze(rp: RegimeParams | None = None, holdings=HOLDINGS) -> tuple[pd.DataFrame, dict, pd.DataFrame]:
+def analyze(rp: RegimeParams | None = None, holdings=None) -> tuple[pd.DataFrame, dict, pd.DataFrame]:
     rp = rp or RegimeParams()
+    if holdings is None:
+        holdings, _ = current_holdings()
     fx = usdkrw()
     data, rows, mkt_cache = {}, [], {}
     for code, name, qty, avg, cur, mkt in holdings:

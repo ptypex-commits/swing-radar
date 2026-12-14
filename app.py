@@ -11,7 +11,7 @@ from universe import listing
 from scanner import fetch_many, scan, rule_report
 from rules import RULES
 from market import load_index, classify, summary, COLORS, ORDER, PRESETS, INDEX, flips_per_year
-from holdings import HOLDINGS, analyze
+from holdings import HOLDINGS, analyze, current_holdings
 from base_plan import BaseParams, detect, backtest_plans, current_plan
 
 st.set_page_config(page_title="Swing Radar", layout="wide")
@@ -91,8 +91,9 @@ def get_holdings(hold: tuple, preset_name: str):
 
 
 with tab_acct:
-    st.caption("보유 종목은 holdings.py의 HOLDINGS 또는 아래 표에서 수정. 평균단가는 토스 화면에서 역산한 값.")
-    hdf = st.data_editor(pd.DataFrame(HOLDINGS, columns=["코드", "이름", "수량", "평균단가", "통화", "비교지수"]),
+    _h, _src = current_holdings()
+    st.caption(f"보유 종목 출처: **{_src}** — `python toss_sync.py` 로 토스에서 자동 갱신, 아래 표에서 임시 수정 가능.")
+    hdf = st.data_editor(pd.DataFrame(_h, columns=["코드", "이름", "수량", "평균단가", "통화", "비교지수"]),
                          num_rows="dynamic", use_container_width=True, hide_index=True,
                          column_config={"비교지수": st.column_config.SelectboxColumn(options=list(INDEX)),
                                         "통화": st.column_config.SelectboxColumn(options=["KRW", "USD"])})

@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .env
+.toss_token.json
+sync_log.txt
