@@ -40,7 +40,7 @@ def current_holdings():
     env = os.getenv("SWING_HOLDINGS")
     if env:
         j = json.loads(env)
-        return _parse(j["items"] if isinstance(j, dict) else j), "예약 설정(SWING_HOLDINGS)"
+        return _parse(j["items"] if isinstance(j, dict) else j), "비밀 설정(SWING_HOLDINGS)"
     f = pathlib.Path(__file__).with_name("holdings.json")
     if f.exists():
         j = json.loads(f.read_text("utf-8"))

@@ -16,6 +16,14 @@ from base_plan import BaseParams, detect, backtest_plans, current_plan
 
 st.set_page_config(page_title="Swing Radar", layout="wide")
 
+# Streamlit Cloud: 보유 종목은 앱 Secrets 의 SWING_HOLDINGS 로 주입 (저장소에는 없음)
+try:
+    import os as _os
+    if "SWING_HOLDINGS" in st.secrets and not _os.getenv("SWING_HOLDINGS"):
+        _os.environ["SWING_HOLDINGS"] = str(st.secrets["SWING_HOLDINGS"])
+except Exception:
+    pass
+
 # ───────── 사이드바 ─────────
 st.sidebar.title("Swing Radar")
 watch = st.sidebar.text_area("관심종목 (코드, 줄바꿈/쉼표)", "005930\n000660\n005380\n035420\n035720\n373220")

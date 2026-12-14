@@ -5,3 +5,4 @@ __pycache__/
 sync_log.txt
 holdings.json
 alert_state.json
+.streamlit/secrets.toml
