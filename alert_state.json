@@ -1,0 +1,21 @@
+{
+ "mkt:KOSPI": "약세장",
+ "mkt:KOSDAQ": "약세장",
+ "mkt:필라델피아반도체(SOX)": "약세장",
+ "mkt:나스닥": "약세 경고",
+ "hold:277810": "회복 시도",
+ "hold:277810:stop": "유지",
+ "hold:277810:base": "-",
+ "hold:0148J0": "바닥 다지기",
+ "hold:0148J0:stop": "유지",
+ "hold:0148J0:base": "-",
+ "hold:0177X0": "바닥 다지기 (짧은 이력)",
+ "hold:0177X0:stop": "유지",
+ "hold:0177X0:base": "-",
+ "hold:SOXL": "약세장",
+ "hold:SOXL:stop": "⚠️ 이미 이탈(재설정)",
+ "hold:SOXL:base": "-",
+ "hold:SOXX": "약세장",
+ "hold:SOXX:stop": "유지",
+ "hold:SOXX:base": "-"
+}
