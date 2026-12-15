@@ -14,17 +14,22 @@ from base_plan import BaseParams, detect
 # code, 이름, 수량, 평균단가, 통화, 비교할 시장지수
 HOLDINGS = [
     ("277810", "레인보우로보틱스", 30, 534_595, "KRW", "KOSDAQ"),
-    ("0148J0", "TIGER 코리아휴머노이드로봇산업", 639, 9_528, "KRW", "KOSPI"),
-    ("0177X0", "ACE K휴머노이드로봇산업TOP2+", 513, 9_784, "KRW", "KOSPI"),
-    ("SOXL", "SOXL (반도체 3배)", 153, 30.55, "USD", "필라델피아반도체(SOX)"),
-    ("SOXX", "SOXX (반도체)", 78, 129.41, "USD", "필라델피아반도체(SOX)"),
-    ("AFRM", "어펌 (Affirm)", 182, 67.16, "USD", "나스닥"),
+    ("0148J0", "TIGER 코리아휴머노이드로봇산업", 721, 9_572, "KRW", "KOSPI"),
+    ("0177X0", "ACE K휴머노이드로봇산업TOP2+", 732, 9_808, "KRW", "KOSPI"),
+    ("138040", "메리츠금융지주", 10, 119_050, "KRW", "KOSPI"),
+    ("488080", "TIGER 반도체TOP10레버리지", 162, 12_667, "KRW", "KOSPI"),
+    ("SOXL", "SOXL (반도체 3배)", 150, 31.15, "USD", "필라델피아반도체(SOX)"),
+    ("SOXX", "SOXX (반도체)", 38, 129.41, "USD", "필라델피아반도체(SOX)"),
+    ("ORCL", "오라클", 7, 101.90, "USD", "나스닥"),
+    ("AMD", "AMD", 3, 415.97, "USD", "필라델피아반도체(SOX)"),
+    ("KORU", "KORU (한국 3배)", 300, 5.86, "USD", "KOSPI"),
 ]
 USDKRW_CODE = "USD/KRW"
 
 # 미국 종목을 어느 지수와 비교할지 (없으면 나스닥)
 US_BENCH = {"SOXL": "필라델피아반도체(SOX)", "SOXX": "필라델피아반도체(SOX)", "SMH": "필라델피아반도체(SOX)",
-            "SOXS": "필라델피아반도체(SOX)", "NVDA": "필라델피아반도체(SOX)"}
+            "SOXS": "필라델피아반도체(SOX)", "NVDA": "필라델피아반도체(SOX)",
+            "AMD": "필라델피아반도체(SOX)", "KORU": "KOSPI"}
 
 
 def current_holdings():
