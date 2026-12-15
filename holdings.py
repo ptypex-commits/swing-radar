@@ -18,6 +18,7 @@ HOLDINGS = [
     ("0177X0", "ACE K휴머노이드로봇산업TOP2+", 513, 9_784, "KRW", "KOSPI"),
     ("SOXL", "SOXL (반도체 3배)", 153, 30.55, "USD", "필라델피아반도체(SOX)"),
     ("SOXX", "SOXX (반도체)", 78, 129.41, "USD", "필라델피아반도체(SOX)"),
+    ("AFRM", "어펌 (Affirm)", 182, 67.16, "USD", "나스닥"),
 ]
 USDKRW_CODE = "USD/KRW"
 

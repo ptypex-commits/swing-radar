@@ -17,5 +17,8 @@
  "hold:SOXL:base": "-",
  "hold:SOXX": "약세장",
  "hold:SOXX:stop": "유지",
- "hold:SOXX:base": "-"
+ "hold:SOXX:base": "-",
+ "hold:AFRM": "약세장",
+ "hold:AFRM:stop": "유지",
+ "hold:AFRM:base": "-"
 }
